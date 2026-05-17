@@ -1,19 +1,14 @@
-HTTP Status Codes là ngôn ngữ giao tiếp tiêu chuẩn giữa Server và Client. Việc sử dụng đúng status code giúp:
+SOAP:
 
-Xác định rõ ràng kết quả xử lý yêu cầu (thành công, lỗi client, lỗi server…).
-Cho phép Client xử lý lỗi một cách tự động, logic và chuyên nghiệp (ví dụ: 404 → hiển thị “Không tìm thấy sản phẩm”, 201 → refresh danh sách…).
-Tăng tính bảo trì, debug dễ dàng và tuân thủ nguyên tắc RESTful.
-Hỗ trợ monitoring, logging và các công cụ API Gateway sau này.
+Ưu điểm: Bảo mật cao với WS-Security, hỗ trợ transaction phân tán (ACID), contract rõ ràng qua WSDL, độ tin cậy cao, phù hợp hệ thống legacy yêu cầu tuân thủ nghiêm ngặt quy định tài chính.
+Nhược điểm: Overhead lớn (XML), hiệu suất thấp, phức tạp, tốc độ phát triển chậm, khó scale ngang.
 
-Ảnh hưởng khi trả về null thay vì ResponseEntity với HttpStatus.NOT_FOUND:
+REST:
 
-Spring Boot mặc định trả về HTTP 200 OK kèm body là null hoặc {} → Client không phân biệt được đây là lỗi hay dữ liệu rỗng.
-Client phải kiểm tra body thủ công (kiểm tra null, empty…) → dễ gây ra bug, code lộn xộn và kém hiệu quả.
-Vi phạm quy tắc RESTful (Resource Not Found phải là 404).
-Khó áp dụng Global Exception Handler và xử lý lỗi thống nhất toàn hệ thống.
+Ưu điểm: Nhẹ (JSON), hiệu suất cao, dễ scale, phát triển nhanh, linh hoạt, phù hợp microservices và ứng dụng mobile/web.
+Nhược điểm: Bảo mật phải tự triển khai (OAuth2, JWT), không hỗ trợ transaction phân tán tốt bằng SOAP.
 
-Tại sao cần Jackson Dataformat XML cho Content Negotiation?
-Content Negotiation cho phép Client chọn định dạng dữ liệu thông qua header Accept. Jackson Dataformat XML (jackson-dataformat-xml) cho phép Spring Boot tự động chuyển đổi đối tượng Java sang XML khi Client yêu cầu Accept: application/xml. Điều này rất quan trọng để hỗ trợ tích hợp với:
+Đề xuất:
 
-Các hệ thống legacy (hệ thống cũ) thường chỉ hỗ trợ XML.
-Đa dạng đối tác và ứng dụng bên thứ ba.
+Legacy Core Banking: Sử dụng SOAP – Vì ưu tiên bảo mật tuyệt đối, tính toàn vẹn giao dịch và độ tin cậy cao.
+Microservices (Mobile & Web): Sử dụng REST – Vì cần tốc độ phát triển nhanh, hiệu suất cao và khả năng mở rộng linh hoạt.

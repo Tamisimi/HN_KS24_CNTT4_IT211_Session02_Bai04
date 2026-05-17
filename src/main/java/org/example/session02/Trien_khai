@@ -1,0 +1,20 @@
+Đề xuất:
+
+Legacy Core Banking System → SOAP Web Service
+Microservices System → RESTful API
+
+Lý do chọn:
+
+Legacy: Cần bảo mật mạnh, hỗ trợ distributed transaction và tuân thủ các tiêu chuẩn tài chính quốc tế. SOAP đáp ứng tốt nhất các yêu cầu này dù có phức tạp hơn.
+Microservices: Ưu tiên hiệu suất, scalability, tốc độ phát triển và dễ tích hợp với frontend/mobile. REST giúp đội ngũ phát triển nhanh, deploy độc lập và tiết kiệm tài nguyên.
+
+Khuyến nghị:
+
+Sử dụng API Gateway làm trung gian kết nối hai hệ thống.
+Áp dụng Strangler Fig Pattern để dần chuyển đổi legacy sang microservices.
+Kết hợp này giúp cân bằng giữa sự ổn định của hệ thống cũ và tính linh hoạt của hệ thống mới.
+
+Glossary:
+
+SOAP: Giao thức dựa trên XML, mạnh về bảo mật (WS-Security) và transaction, phù hợp môi trường enterprise và legacy.
+REST: Kiến trúc dựa trên HTTP, sử dụng JSON, stateless, nhẹ và dễ mở rộng, phù hợp microservices hiện đại.
